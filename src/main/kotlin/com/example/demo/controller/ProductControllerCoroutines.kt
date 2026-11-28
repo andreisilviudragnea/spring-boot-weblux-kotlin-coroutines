@@ -27,9 +27,7 @@ class ProductControllerCoroutines(
     @GetMapping("/{id}")
     suspend fun findOne(
         @PathVariable id: Int,
-    ): Product? {
-        return productRepositoryRedis.getProductById(id)
-    }
+    ): Product? = productRepositoryRedis.getProductById(id)
 
     @GetMapping("/{id}/stock")
     suspend fun findOneInStock(
@@ -55,9 +53,7 @@ class ProductControllerCoroutines(
         }
 
     @GetMapping
-    fun findAll(): Flow<Product> {
-        return productRepositoryRedis.getAllProducts()
-    }
+    fun findAll(): Flow<Product> = productRepositoryRedis.getAllProducts()
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)

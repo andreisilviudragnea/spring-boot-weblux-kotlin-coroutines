@@ -9,19 +9,16 @@ import reactor.core.publisher.Flux
 import reactor.core.publisher.Mono
 
 @Repository
-class ProductRepositoryReactiveRelationalDatabase(private val r2dbcEntityTemplate: R2dbcEntityTemplate) : ReactiveProductRepository {
-    override fun getProductById(id: Int): Mono<Product> {
-        return r2dbcEntityTemplate.selectOne(Query.query(where("id").`is`(id)), Product::class.java)
-    }
+class ProductRepositoryReactiveRelationalDatabase(
+    private val r2dbcEntityTemplate: R2dbcEntityTemplate,
+) : ReactiveProductRepository {
+    override fun getProductById(id: Int): Mono<Product> =
+        r2dbcEntityTemplate.selectOne(Query.query(where("id").`is`(id)), Product::class.java)
 
     override fun addNewProduct(
         name: String,
         price: Float,
-    ): Mono<Void> {
-        return r2dbcEntityTemplate.insert(Product(name = name, price = price)).then()
-    }
+    ): Mono<Void> = r2dbcEntityTemplate.insert(Product(name = name, price = price)).then()
 
-    override fun getAllProducts(): Flux<Product> {
-        return r2dbcEntityTemplate.select(Product::class.java).all()
-    }
+    override fun getAllProducts(): Flux<Product> = r2dbcEntityTemplate.select(Product::class.java).all()
 }

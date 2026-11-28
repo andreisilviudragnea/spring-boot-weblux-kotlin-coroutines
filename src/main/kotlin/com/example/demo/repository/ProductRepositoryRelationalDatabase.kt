@@ -7,7 +7,9 @@ import kotlinx.coroutines.reactive.awaitFirstOrNull
 import org.springframework.stereotype.Repository
 
 @Repository
-class ProductRepositoryRelationalDatabase(private val reactiveProductRepository: ReactiveProductRepository) : ProductRepository {
+class ProductRepositoryRelationalDatabase(
+    private val reactiveProductRepository: ReactiveProductRepository,
+) : ProductRepository {
     override suspend fun getProductById(id: Int): Product? = reactiveProductRepository.getProductById(id).awaitFirstOrNull()
 
     override suspend fun addNewProduct(

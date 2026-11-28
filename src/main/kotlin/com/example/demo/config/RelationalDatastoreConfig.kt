@@ -21,7 +21,6 @@ class RelationalDatastoreConfig : AbstractR2dbcConfiguration() {
     private val dbPath: String = ""
 
     @Bean
-    override fun connectionFactory(): ConnectionFactory {
-        return ConnectionFactories.get("r2dbc:h2:file:///$dbPath?options=USER=$username;PASSWORD=$password")
-    }
+    override fun connectionFactory(): ConnectionFactory =
+        ConnectionFactories.get("r2dbc:h2:file:///$dbPath?options=USER=$username;PASSWORD=$password")
 }

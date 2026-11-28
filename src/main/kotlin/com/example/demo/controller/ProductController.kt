@@ -24,16 +24,12 @@ class ProductController(
     private val productRepositoryReactive: ReactiveProductRepository,
 ) {
     @GetMapping("/exception")
-    fun exception() {
-        throw Exception1("", Exception2())
-    }
+    fun exception(): Unit = throw Exception1("", Exception2())
 
     @GetMapping("/{id}")
     fun findOne(
         @PathVariable id: Int,
-    ): Mono<Product> {
-        return productRepositoryReactive.getProductById(id)
-    }
+    ): Mono<Product> = productRepositoryReactive.getProductById(id)
 
     @GetMapping("/{id}/stock")
     fun findOneInStock(
@@ -57,20 +53,14 @@ class ProductController(
     @GetMapping("/stock-service/product/{id}/quantity")
     fun getStockQuantity(
         @PathVariable id: Int,
-    ): Mono<Int> {
-        return Mono.just(2 * id)
-    }
+    ): Mono<Int> = Mono.just(2 * id)
 
     @GetMapping("")
-    fun findAll(): Flux<Product> {
-        return productRepositoryReactive.getAllProducts()
-    }
+    fun findAll(): Flux<Product> = productRepositoryReactive.getAllProducts()
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     fun create(
         @RequestBody product: Product,
-    ): Mono<Void> {
-        return productRepositoryReactive.addNewProduct(product.name, product.price)
-    }
+    ): Mono<Void> = productRepositoryReactive.addNewProduct(product.name, product.price)
 }

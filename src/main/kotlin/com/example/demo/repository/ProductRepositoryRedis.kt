@@ -13,13 +13,14 @@ import org.springframework.web.server.ResponseStatusException
 import kotlin.random.Random
 
 @Repository
-class ProductRepositoryRedis(private val reactiveRedisTemplate: ReactiveRedisTemplate<String, Product>) : ProductRepository {
-    override suspend fun getProductById(id: Int): Product? {
-        return reactiveRedisTemplate
+class ProductRepositoryRedis(
+    private val reactiveRedisTemplate: ReactiveRedisTemplate<String, Product>,
+) : ProductRepository {
+    override suspend fun getProductById(id: Int): Product? =
+        reactiveRedisTemplate
             .opsForValue()
             .get(id.toString())
             .awaitFirstOrNull()
-    }
 
     override suspend fun addNewProduct(
         name: String,
@@ -43,9 +44,8 @@ class ProductRepositoryRedis(private val reactiveRedisTemplate: ReactiveRedisTem
         reactiveRedisTemplate.opsForList().rightPushAndAwait("products", product)
     }
 
-    override fun getAllProducts(): Flow<Product> {
-        return reactiveRedisTemplate
+    override fun getAllProducts(): Flow<Product> =
+        reactiveRedisTemplate
             .opsForList()
             .rangeAsFlow("products", 0, -1)
-    }
 }

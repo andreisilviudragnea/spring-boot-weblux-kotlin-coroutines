@@ -41,7 +41,8 @@ class ProductHandlerTest {
 
         given(productsRepositoryRelationalDatabase.getAllProducts()).willReturn(productsFlow)
 
-        client.get()
+        client
+            .get()
             .uri("/v3")
             .exchange()
             .expectStatus()

@@ -12,17 +12,18 @@ import org.springframework.data.redis.serializer.RedisSerializationContext
 import org.springframework.data.redis.serializer.StringRedisSerializer
 
 @Configuration
-class RedisConfig(private val factory: RedisConnectionFactory) {
+class RedisConfig(
+    private val factory: RedisConnectionFactory,
+) {
     @Bean
-    fun reactiveRedisTemplate(factory: ReactiveRedisConnectionFactory): ReactiveRedisTemplate<String, Product> {
-        return ReactiveRedisTemplate(
+    fun reactiveRedisTemplate(factory: ReactiveRedisConnectionFactory): ReactiveRedisTemplate<String, Product> =
+        ReactiveRedisTemplate(
             factory,
             RedisSerializationContext
                 .newSerializationContext<String, Product>(StringRedisSerializer())
                 .value(Jackson2JsonRedisSerializer(Product::class.java))
                 .build(),
         )
-    }
 
     @PreDestroy
     fun cleanRedis() {
