@@ -10,8 +10,8 @@ import org.springframework.beans.factory.annotation.Autowired
 import org.springframework.boot.autoconfigure.security.reactive.ReactiveSecurityAutoConfiguration
 import org.springframework.boot.autoconfigure.security.reactive.ReactiveUserDetailsServiceAutoConfiguration
 import org.springframework.boot.test.autoconfigure.web.reactive.WebFluxTest
-import org.springframework.boot.test.mock.mockito.MockBean
 import org.springframework.test.context.ContextConfiguration
+import org.springframework.test.context.bean.override.mockito.MockitoBean
 import org.springframework.test.web.reactive.server.WebTestClient
 import org.springframework.test.web.reactive.server.expectBodyList
 import org.springframework.web.reactive.function.client.WebClient
@@ -24,10 +24,10 @@ class ProductHandlerTest {
     @Autowired
     private lateinit var client: WebTestClient
 
-    @MockBean
+    @MockitoBean
     private lateinit var webClient: WebClient
 
-    @MockBean
+    @MockitoBean
     private lateinit var productsRepositoryRelationalDatabase: ProductRepositoryRelationalDatabase
 
     @Test
