@@ -5,7 +5,7 @@ plugins {
     id("org.springframework.boot") version "4.2.0"
     kotlin("jvm") version "2.5.0"
     kotlin("plugin.spring") version "2.5.0"
-    id("org.jlleitschuh.gradle.ktlint") version "15.0.0"
+    id("org.jlleitschuh.gradle.ktlint") version "15.0.1"
 }
 
 group = "com.example"
